@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Northin Hotels India — 5-star luxury hotel booking in Kolkata, Delhi, Chennai, Pune, Bangalore. Book securely online with instant confirmation.">
+  <title>Northin — Luxury Hotel Booking India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>">
+</head>
+<body>
+
+<!-- ══ LOADER ══ -->
+<div id="loader">
+  <div class="ld-logo">Nort<span>hin</span></div>
+  <div class="ld-sub">Luxury Hotels · India</div>
+  <div class="ld-bar"></div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav id="topnav">
+  <a class="nav-logo" href="/">Nort<span>hin</span></a>
+  <div class="nav-links">
+    <a href="#rooms">Rooms</a>
+    <a href="#gallery-sec">Gallery</a>
+    <a href="#contact">Contact</a>
+    <span id="navUserWrap"></span>
+  </div>
+  <button class="nav-burger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ MOBILE MENU ══ -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="closeMenu()">×</button>
+  <a href="#rooms"      onclick="closeMenu()">Rooms</a>
+  <a href="#gallery-sec" onclick="closeMenu()">Gallery</a>
+  <a href="#contact"    onclick="closeMenu()">Contact</a>
+  <button onclick="closeMenu();openModal('auth')" style="color:var(--gold)">Sign In / Register</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     HERO — FULL SCREEN SLIDESHOW
+══════════════════════════════════════ -->
+<section class="hero" id="home">
+
+  <div class="slides-wrap" id="slidesWrap">
+
+    <!-- Slide 1 — Kolkata -->
+    <div class="slide active">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1920&q=85&fit=crop&crop=center')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <span class="slide-tag">📍 Kolkata · West Bengal</span>
+        <h2 class="slide-heading">Grand Heritage<br><em>Palace Hotel</em></h2>
+        <p class="slide-sub">Where colonial grandeur meets modern luxury on the Hooghly</p>
+      </div>
+    </div>
+
+    <!-- Slide 2 — Delhi -->
+    <div class="slide">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1920&q=85&fit=crop&crop=center')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <span class="slide-tag">📍 Delhi · NCR</span>
+        <h2 class="slide-heading">Imperial Skyline<br><em>Suites & Residences</em></h2>
+        <p class="slide-sub">Panoramic views of the capital — Lutyens Delhi at your doorstep</p>
+      </div>
+    </div>
+
+    <!-- Slide 3 — Bangalore -->
+    <div class="slide">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&q=85&fit=crop&crop=center')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <span class="slide-tag">📍 Bangalore · Karnataka</span>
+        <h2 class="slide-heading">Garden City<br><em>Resort &amp; Spa</em></h2>
+        <p class="slide-sub">Lush infinity pools, world-class spa amid Silicon Valley's finest</p>
+      </div>
+    </div>
+
+    <!-- Slide 4 — Chennai -->
+    <div class="slide">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1920&q=85&fit=crop&crop=center')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <span class="slide-tag">📍 Chennai · Tamil Nadu</span>
+        <h2 class="slide-heading">Coastal Luxury<br><em>Oceanfront Hotel</em></h2>
+        <p class="slide-sub">Wake to sunrise over the Bay of Bengal from your private balcony</p>
+      </div>
+    </div>
+
+    <!-- Slide 5 — Pune -->
+    <div class="slide">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1615460549969-36fa19521a4f?w=1920&q=85&fit=crop&crop=center')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-caption">
+        <span class="slide-tag">📍 Pune · Maharashtra</span>
+        <h2 class="slide-heading">Sahyadri Hilltop<br><em>Retreat &amp; Wellness</em></h2>
+        <p class="slide-sub">Rejuvenate your soul amidst the mist-covered Western Ghats</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Slideshow Controls -->
+  <button class="slide-btn slide-prev" onclick="slideMove(-1)" aria-label="Previous">&#8249;</button>
+  <button class="slide-btn slide-next" onclick="slideMove(1)"  aria-label="Next">&#8250;</button>
+
+  <!-- Dot Indicators -->
+  <div class="slide-dots" id="slideDots">
+    <button class="sdot active" onclick="slideTo(0)"></button>
+    <button class="sdot" onclick="slideTo(1)"></button>
+    <button class="sdot" onclick="slideTo(2)"></button>
+    <button class="sdot" onclick="slideTo(3)"></button>
+    <button class="sdot" onclick="slideTo(4)"></button>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="slide-progress"><div class="slide-progress-bar" id="slideProgress"></div></div>
+
+  <!-- Central Hero Content -->
+  <div class="hero-overlay-content">
+    <div class="hero-eyebrow">Est. 2008 &nbsp;·&nbsp; Luxury Redefined &nbsp;·&nbsp; northin.com</div>
+    <h1 class="hero-title">Where every stay<br>becomes <em>a story</em></h1>
+    <p class="hero-sub">Five-star luxury across India's greatest cities.<br>Instant confirmation · Secure INR payment · 24/7 concierge</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('rooms').scrollIntoView({behavior:'smooth'})">Explore Rooms</button>
+      <button class="btn-ghost" onclick="openModal('auth')">Become a Member</button>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><strong>48</strong><span>Luxury Suites</span></div>
+      <div class="h-div"></div>
+      <div class="h-stat"><strong>5</strong><span>Indian Cities</span></div>
+      <div class="h-div"></div>
+      <div class="h-stat"><strong>5★</strong><span>Guest Rating</span></div>
+      <div class="h-div"></div>
+      <div class="h-stat"><strong>16yr</strong><span>Excellence</span></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- ══════════════════════════════════════
+     BOOKING STRIP
+══════════════════════════════════════ -->
+<div class="bstrip">
+  <div class="bf">
+    <label>Destination</label>
+    <select id="dest">
+      <option value="">Select City</option>
+      <option value="kolkata">Kolkata — Northin Grand Heritage</option>
+      <option value="delhi">Delhi — Northin Imperial Suites</option>
+      <option value="chennai">Chennai — Northin Coastal Luxury</option>
+      <option value="pune">Pune — Northin Sahyadri Retreat</option>
+      <option value="bangalore">Bangalore — Northin Garden City</option>
+    </select>
+  </div>
+  <div class="bf"><label>Check In</label><input type="date" id="checkin"></div>
+  <div class="bf"><label>Check Out</label><input type="date" id="checkout"></div>
+  <div class="bf">
+    <label>Guests</label>
+    <select id="guests">
+      <option value="1">1 Guest</option>
+      <option value="2">2 Guests</option>
+      <option value="3">3 Guests</option>
+      <option value="4">4 Guests</option>
+      <option value="5">5+ Guests</option>
+    </select>
+  </div>
+  <button class="btn-search" onclick="doSearch()">Check Availability</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     ROOMS & SUITES
+══════════════════════════════════════ -->
+<section id="rooms">
+  <div class="sec-head fiu">
+    <span class="sec-eye">Accommodations</span>
+    <h2 class="sec-title">Rooms &amp; <em>Suites</em></h2>
+    <p class="sec-desc">Each room is a masterclass in Indian luxury — bespoke interiors, premium linens, and views that take your breath away.</p>
+  </div>
+  <div class="rooms-grid">
+
+    <!-- Room 1 -->
+    <div class="room-card fiu" onclick="bookRoom('room_001','Classic Room',15800,'1 King Bed · City View · 32 m²')">
+      <div class="room-img-wrap">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80&fit=crop" alt="Classic Room — Northin Hotel" loading="lazy">
+        <span class="rbadge">Classic</span>
+        <button class="rwish" onclick="event.stopPropagation();toggleWish(this,'Classic Room')" title="Add to wishlist">🤍</button>
+      </div>
+      <div class="room-info">
+        <div class="room-stars">★★★★★</div>
+        <div class="room-name">Classic Room</div>
+        <div class="room-desc">Refined interiors with king-size bed and panoramic city views. Egyptian cotton linens, monsoon shower and round-the-clock room service.</div>
+        <div class="room-feats"><span class="rf">32 m²</span><span class="rf">King Bed</span><span class="rf">City View</span><span class="rf">WiFi</span><span class="rf">Room Service</span></div>
+        <div class="room-footer">
+          <div class="room-price"><span class="rupee">₹</span>15,800 <small>/ night</small></div>
+          <button class="btn-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 2 -->
+    <div class="room-card fiu" onclick="bookRoom('room_002','Deluxe Suite',28900,'1 King Bed · Pool View · 58 m²')">
+      <div class="room-img-wrap">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80&fit=crop" alt="Deluxe Suite — Northin Hotel" loading="lazy">
+        <span class="rbadge dark">Most Popular</span>
+        <button class="rwish" onclick="event.stopPropagation();toggleWish(this,'Deluxe Suite')" title="Add to wishlist">🤍</button>
+      </div>
+      <div class="room-info">
+        <div class="room-stars">★★★★★</div>
+        <div class="room-name">Deluxe Suite</div>
+        <div class="room-desc">Expansive suite with separate living area, pool-view terrace and in-room jacuzzi. Dedicated personal butler throughout your stay.</div>
+        <div class="room-feats"><span class="rf">58 m²</span><span class="rf">Jacuzzi</span><span class="rf">Pool View</span><span class="rf">Butler</span><span class="rf">Minibar</span></div>
+        <div class="room-footer">
+          <div class="room-price"><span class="rupee">₹</span>28,900 <small>/ night</small></div>
+          <button class="btn-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 3 -->
+    <div class="room-card fiu" onclick="bookRoom('room_003','Executive Suite',41200,'2 Bedrooms · Skyline View · 95 m²')">
+      <div class="room-img-wrap">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80&fit=crop" alt="Executive Suite — Northin Hotel" loading="lazy">
+        <span class="rbadge">Executive</span>
+        <button class="rwish" onclick="event.stopPropagation();toggleWish(this,'Executive Suite')" title="Add to wishlist">🤍</button>
+      </div>
+      <div class="room-info">
+        <div class="room-stars">★★★★★</div>
+        <div class="room-name">Executive Suite</div>
+        <div class="room-desc">Two-bedroom suite with private dining, chef's kitchen and wraparound skyline terrace. Private concierge available on call around the clock.</div>
+        <div class="room-feats"><span class="rf">95 m²</span><span class="rf">2 Bedrooms</span><span class="rf">Skyline View</span><span class="rf">Concierge</span><span class="rf">Kitchen</span></div>
+        <div class="room-footer">
+          <div class="room-price"><span class="rupee">₹</span>41,200 <small>/ night</small></div>
+          <button class="btn-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 4 -->
+    <div class="room-card fiu" onclick="bookRoom('room_004','Penthouse Suite',99999,'Full Floor · 360° Panoramic · 280 m²')">
+      <div class="room-img-wrap">
+        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=80&fit=crop" alt="Penthouse Suite — Northin Hotel" loading="lazy">
+        <span class="rbadge" style="background:var(--gold);color:var(--ink)">Penthouse</span>
+        <button class="rwish" onclick="event.stopPropagation();toggleWish(this,'Penthouse')" title="Add to wishlist">🤍</button>
+      </div>
+      <div class="room-info">
+        <div class="room-stars">★★★★★</div>
+        <div class="room-name">Penthouse Suite</div>
+        <div class="room-desc">Entire top floor with private plunge pool, dedicated chef's kitchen, home theatre and 360° panoramic city views. The pinnacle of Indian luxury.</div>
+        <div class="room-feats"><span class="rf">280 m²</span><span class="rf">Private Pool</span><span class="rf">360° View</span><span class="rf">Theatre</span><span class="rf">Chef</span></div>
+        <div class="room-footer">
+          <div class="room-price"><span class="rupee">₹</span>99,999 <small>/ night</small></div>
+          <button class="btn-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 5 -->
+    <div class="room-card fiu" onclick="bookRoom('room_005','Garden Villa',23100,'1 King Bed · Private Garden · 72 m²')">
+      <div class="room-img-wrap">
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80&fit=crop" alt="Garden Villa — Northin Hotel" loading="lazy">
+        <span class="rbadge">Villa</span>
+        <button class="rwish" onclick="event.stopPropagation();toggleWish(this,'Garden Villa')" title="Add to wishlist">🤍</button>
+      </div>
+      <div class="room-info">
+        <div class="room-stars">★★★★★</div>
+        <div class="room-name">Garden Villa</div>
+        <div class="room-desc">Secluded villa with private landscaped garden, outdoor rainfall shower and plunge pool. Nature-inspired zen interiors with handcrafted Indian art.</div>
+        <div class="room-feats"><span class="rf">72 m²</span><span class="rf">Plunge Pool</span><span class="rf">Garden</span><span class="rf">Zen Spa</span><span class="rf">Art Decor</span></div>
+        <div class="room-footer">
+          <div class="room-price"><span class="rupee">₹</span>23,100 <small>/ night</small></div>
+          <button class="btn-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 6 -->
+    <div class="room-card fiu" onclick="bookRoom('room_006','Heritage Room',18400,'1 Queen Bed · Heritage Wing · 44 m²')">
+      <div class="room-img-wrap">
+        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80&fit=crop" alt="Heritage Room — Northin Hotel" loading="lazy">
+        <span class="rbadge">Heritage</span>
+        <button class="rwish" onclick="event.stopPropagation();toggleWish(this,'Heritage Room')" title="Add to wishlist">🤍</button>
+      </div>
+      <div class="room-info">
+        <div class="room-stars">★★★★★</div>
+        <div class="room-name">Heritage Room</div>
+        <div class="room-desc">Colonial architectural details preserved alongside modern luxury. Rosewood four-poster bed, copper claw-foot bath and hand-painted murals.</div>
+        <div class="room-feats"><span class="rf">44 m²</span><span class="rf">Four-Poster</span><span class="rf">Antique Decor</span><span class="rf">Claw Bath</span><span class="rf">Heritage</span></div>
+        <div class="room-footer">
+          <div class="room-price"><span class="rupee">₹</span>18,400 <small>/ night</small></div>
+          <button class="btn-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     GALLERY MOSAIC
+══════════════════════════════════════ -->
+<section id="gallery-sec" style="padding:0 0 5rem">
+  <div class="sec-head fiu">
+    <span class="sec-eye">Visual Journey</span>
+    <h2 class="sec-title">Explore <em>Our World</em></h2>
+    <p class="sec-desc">A glimpse into the Northin experience — architecture, cuisine, wellness and nature.</p>
+  </div>
+  <div class="gallery-mosaic">
+
+    <!-- Grand Lobby — opens fine dining page as the main hotel feature -->
+    <a href="pages/fine-dining.html" class="gm-item gm-large gm-link">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1000&q=85&fit=crop" alt="Grand Lobby" loading="lazy">
+      <div class="gm-over">
+        <div class="gm-label">
+          <span class="gm-title">Grand Lobby</span>
+          <span class="gm-sub">Explore Fine Dining →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Fine Dining -->
+    <a href="pages/fine-dining.html" class="gm-item gm-link">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80&fit=crop" alt="Fine Dining" loading="lazy">
+      <div class="gm-over">
+        <div class="gm-label">
+          <span class="gm-title">Fine Dining</span>
+          <span class="gm-sub">View full page →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Luxury Spa -->
+    <a href="pages/luxury-spa.html" class="gm-item gm-link">
+      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80&fit=crop" alt="Luxury Spa" loading="lazy">
+      <div class="gm-over">
+        <div class="gm-label">
+          <span class="gm-title">Luxury Spa</span>
+          <span class="gm-sub">View full page →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Infinity Pool -->
+    <a href="pages/infinity-pool.html" class="gm-item gm-link">
+      <img src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=600&q=80&fit=crop" alt="Infinity Pool" loading="lazy">
+      <div class="gm-over">
+        <div class="gm-label">
+          <span class="gm-title">Infinity Pool</span>
+          <span class="gm-sub">View full page →</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Fitness Centre -->
+    <a href="pages/fitness.html" class="gm-item gm-link">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80&fit=crop" alt="Fitness Centre" loading="lazy">
+      <div class="gm-over">
+        <div class="gm-label">
+          <span class="gm-title">Fitness Centre</span>
+          <span class="gm-sub">View full page →</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+
+
+<!-- ══════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════ -->
+<section class="testi">
+  <div class="sec-head fiu">
+    <span class="sec-eye">Guest Experiences</span>
+    <h2 class="sec-title">What Our <em>Guests Say</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="tc fiu">
+      <div class="tq">"</div>
+      <p class="tt">The Penthouse in Kolkata was breathtaking. The view of the Hooghly River at dusk, the personal butler, the Ayurvedic spa — absolutely unmatched anywhere in India.</p>
+      <div class="ta"><div class="tav">👩</div><div><div class="tname">Priya Chatterjee</div><div class="tloc">Kolkata, West Bengal</div><div class="tstars">★★★★★</div></div></div>
+    </div>
+    <div class="tc fiu">
+      <div class="tq">"</div>
+      <p class="tt">Stayed at Northin Delhi for a corporate summit. Executive Suite, flawless 10 Gbps WiFi, and the spa brought me back to life after two days of back-to-back meetings.</p>
+      <div class="ta"><div class="tav">👨</div><div><div class="tname">Arjun Mehta</div><div class="tloc">Delhi, NCR</div><div class="tstars">★★★★★</div></div></div>
+    </div>
+    <div class="tc fiu">
+      <div class="tq">"</div>
+      <p class="tt">The Garden Villa in Bangalore was pure magic. Our honeymoon morning — a private garden, plunge pool at dawn — it was the finest experience of our lives.</p>
+      <div class="ta"><div class="tav">👩</div><div><div class="tname">Ananya Iyer</div><div class="tloc">Bangalore, Karnataka</div><div class="tstars">★★★★★</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══════════════════════════════════════
+     CONTACT
+══════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="sec-head fiu">
+    <span class="sec-eye">Get In Touch</span>
+    <h2 class="sec-title">Contact <em>Us</em></h2>
+    <p class="sec-desc">Our concierge team is available 24 hours a day, 365 days a year.</p>
+  </div>
+  <div class="cg">
+    <div class="ci fiu">
+      <h3>We're always here for you</h3>
+
+      <!-- PHONE — clicking dials admin directly -->
+      <a href="tel:+918001234567" class="citem citem-link" title="Tap to call our reservations team">
+        <div class="cicon">📞</div>
+        <div class="ctext">
+          <strong>Reservations</strong>
+          <p>+91 (800) NORTHIN · Available 24/7</p>
+          <span class="caction">Tap to call →</span>
+        </div>
+      </a>
+
+      <!-- EMAIL — clicking opens mail client addressed to admin -->
+      <a href="mailto:concierge@northin.com?subject=Booking%20Enquiry%20—%20Northin%20Hotels&body=Hello%20Northin%20Concierge%20Team%2C%0A%0AI%20would%20like%20to%20enquire%20about%20a%20booking.%0A%0AName%3A%0ACity%3A%0ACheck-in%3A%0ACheck-out%3A%0A%0AThank%20you." class="citem citem-link" title="Send email to concierge@northin.com">
+        <div class="cicon">✉️</div>
+        <div class="ctext">
+          <strong>Email</strong>
+          <p>concierge@northin.com</p>
+          <span class="caction">Send email →</span>
+        </div>
+      </a>
+
+      <!-- ADDRESS — clicking opens Google Maps -->
+      <a href="https://www.google.com/maps/search/14+Park+Street+Kolkata+700016+India" target="_blank" rel="noopener noreferrer" class="citem citem-link" title="Open location in Google Maps">
+        <div class="cicon">📍</div>
+        <div class="ctext">
+          <strong>Head Office</strong>
+          <p>14 Northin Plaza, Park Street, Kolkata — 700 016</p>
+          <span class="caction">Open in Maps →</span>
+        </div>
+      </a>
+
+      <!-- WEBSITE — clicking goes to northin.com -->
+      <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer" class="citem citem-link" title="Visit www.northin.com">
+        <div class="cicon">🌐</div>
+        <div class="ctext">
+          <strong>Website</strong>
+          <p>www.northin.com</p>
+          <span class="caction">Visit website →</span>
+        </div>
+      </a>
+
+    </div>
+    <div class="fiu">
+      <div class="fg"><label>Your Name</label><input type="text" id="cName" placeholder="Priya Sharma"></div>
+      <div class="fg"><label>Email Address</label><input type="email" id="cEmail" placeholder="you@example.com"></div>
+      <div class="fg"><label>Subject</label><input type="text" id="cSubject" placeholder="Booking enquiry, feedback…" autocomplete="off"></div>
+      <div class="fg"><label>Message</label><textarea id="cMsg" rows="4" placeholder="How can we help you?"></textarea></div>
+      <button class="btn-sub" onclick="doContact()">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="flogo">Nort<span>hin</span></div>
+      <span class="ftag">northin.com · Luxury Hotels India</span>
+      <p class="fabout">Northin Hotels has set the standard for luxury hospitality across India since 2008 — from the heritage lanes of Kolkata to the tech corridors of Bangalore. GSTIN: 19AABCN1234F1Z5</p>
+    </div>
+    <div class="fcol"><h4>Quick Links</h4><ul>
+      <li><a href="#rooms">Our Rooms</a></li>
+      <li><a href="#gallery-sec">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#" onclick="openModal('auth')">Sign In / Register</a></li>
+    </ul></div>
+    <div class="fcol"><h4>Our Cities</h4><ul>
+      <li><a href="#">Kolkata</a></li>
+      <li><a href="#">Delhi</a></li>
+      <li><a href="#">Chennai</a></li>
+      <li><a href="#">Pune</a></li>
+      <li><a href="#">Bangalore</a></li>
+    </ul></div>
+    <div class="fcol"><h4>Amenities</h4><ul>
+      <li><a href="pages/fine-dining.html">Fine Dining</a></li>
+      <li><a href="pages/luxury-spa.html">Luxury Spa</a></li>
+      <li><a href="pages/infinity-pool.html">Infinity Pool</a></li>
+      <li><a href="pages/fitness.html">Fitness Centre</a></li>
+      <li><a href="pages/event-spaces.html">Event Spaces</a></li>
+      <li><a href="pages/valet-parking.html">Valet Parking</a></li>
+      <li></li>
+      <li><a href="pages/wifi.html">10 Gbps WiFi</a></li>
+    </ul></div>
+  </div>
+  <div class="fb">
+    <div class="fcopy">© 2026 Northin Hotels &amp; Resorts India Pvt. Ltd. All rights reserved. | <a href="#" style="color:rgba(249,245,238,.4)">Privacy Policy</a> | <a href="#" style="color:rgba(249,245,238,.4)">Terms</a></div>
+    <div class="fsoc">
+      <a class="sbtn" href="#" title="Instagram">📷</a>
+      <a class="sbtn" href="#" title="Twitter">𝕏</a>
+      <a class="sbtn" href="#" title="Facebook">👤</a>
+      <a class="sbtn" href="#" title="LinkedIn">💼</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     MODALS
+══════════════════════════════════════ -->
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authModal">
+  <div class="modal">
+    <button class="mcl" onclick="closeModal('auth')">×</button>
+    <div class="mtitle" id="authTitle">Welcome Back</div>
+    <div class="msub"   id="authSub">Sign in to manage your bookings</div>
+    <div class="tabs">
+      <div class="tab on" id="tabL" onclick="switchTab('login')">Sign In</div>
+      <div class="tab"    id="tabS" onclick="switchTab('signup')">Create Account</div>
+    </div>
+    <!-- LOGIN -->
+    <div id="loginF">
+      <div class="fg"><label>Email Address</label><input type="email" id="lEmail" placeholder="you@example.com" autocomplete="email"></div>
+      <div class="fg"><label>Password</label><input type="password" id="lPass" placeholder="••••••••" autocomplete="current-password"></div>
+      <button id="loginBtn" class="btn-sub" onclick="doLogin()">Sign In to Northin</button>
+      <div class="fswitch">New guest? <a onclick="switchTab('signup')">Create an account</a></div>
+    </div>
+    <!-- SIGNUP -->
+    <div id="signupF" style="display:none">
+      <div class="frow">
+        <div class="fg"><label>First Name</label><input type="text" id="sFirst" placeholder="Priya" autocomplete="given-name"></div>
+        <div class="fg"><label>Last Name</label><input type="text" id="sLast" placeholder="Sharma" autocomplete="family-name"></div>
+      </div>
+      <div class="fg"><label>Email Address</label><input type="email" id="sEmail" placeholder="you@example.com" autocomplete="email"></div>
+      <div class="fg phone-field">
+        <label>Phone Number</label>
+        <div class="phone-wrap">
+          <span class="phone-dial">🇮🇳 +91</span>
+          <input type="tel" id="sPhone" placeholder="98765 43210" maxlength="10" autocomplete="tel">
+        </div>
+      </div>
+      <div class="fg"><label>Password</label><input type="password" id="sPass" placeholder="Minimum 8 characters" autocomplete="new-password"></div>
+      <button id="signupBtn" class="btn-sub" onclick="doRegister()">Create My Account</button>
+      <div class="fswitch">Already a guest? <a onclick="switchTab('login')">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="overlay" id="bookingModal">
+  <div class="modal">
+    <button class="mcl" onclick="closeModal('booking')">×</button>
+    <div class="steps">
+      <div class="step-dot active" data-s="1">1</div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-s="2">2</div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-s="3">3</div>
+    </div>
+
+    <!-- STEP 1 — Guest Details -->
+    <div id="bStep1">
+      <div class="mtitle">Guest Details</div>
+      <div class="msub" id="bRoomLabel"></div>
+      <div class="bsummary">
+        <div class="bsr"><span>Room</span><strong id="bsRoom">—</strong></div>
+        <div class="bsr"><span>Check-in</span><strong id="bsCI">—</strong></div>
+        <div class="bsr"><span>Check-out</span><strong id="bsCO">—</strong></div>
+        <div class="bsr"><span>Nights</span><strong id="bsNights">—</strong></div>
+        <div class="bsr tot"><span>Total</span><strong id="bsTotal" style="color:var(--gold)">—</strong></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>First Name</label><input type="text" id="gFirst" placeholder="Priya"></div>
+        <div class="fg"><label>Last Name</label><input type="text" id="gLast" placeholder="Sharma"></div>
+      </div>
+      <div class="fg"><label>Email Address</label><input type="email" id="gEmail" placeholder="you@example.com"></div>
+      <div class="fg"><label>Special Requests (optional)</label><input type="text" id="gReq" placeholder="Late check-in, dietary needs, high floor…"></div>
+      <button class="btn-sub" onclick="gotoPayment()">Continue to Payment →</button>
+    </div>
+
+    <!-- STEP 2 — Payment -->
+    <div id="bStep2" style="display:none">
+      <div class="mtitle">Secure Payment</div>
+      <div class="msub">🔒 256-bit SSL encrypted · All amounts in ₹ INR</div>
+
+      <div class="bsummary">
+        <div class="bsr tot"><span>Amount Due</span><strong id="payAmt" style="color:var(--gold)">—</strong></div>
+      </div>
+
+      <!-- Payment Method Tabs -->
+      <div class="pmethods">
+        <div class="pm on" data-m="card"       onclick="selectPay(this)">💳 Card</div>
+        <div class="pm"    data-m="upi"        onclick="selectPay(this)">📱 UPI</div>
+        <div class="pm"    data-m="netbanking" onclick="selectPay(this)">🏦 Net Banking</div>
+      </div>
+
+      <!-- ── CARD FORM ── -->
+      <div id="payFormCard">
+        <div class="fg"><label>Name on Card</label><input type="text" id="cardName" placeholder="PRIYA SHARMA" autocomplete="cc-name"></div>
+        <div class="fg">
+          <label>Card Number</label>
+          <div class="card-input-wrap">
+            <input type="text" id="cardNum" placeholder="•••• •••• •••• ••••" maxlength="19" oninput="formatCard(this)" autocomplete="cc-number">
+            <span class="card-icons">💳</span>
+          </div>
+        </div>
+        <div class="crow">
+          <div class="fg"><label>Expiry Date</label><input type="text" id="cardExp" placeholder="MM / YY" maxlength="7" oninput="formatExp(this)" autocomplete="cc-exp"></div>
+          <div class="fg"><label>CVV / CVC</label><input type="text" id="cardCvv" placeholder="•••" maxlength="4" autocomplete="cc-csc"></div>
+        </div>
+        <div class="pay-secure-note">🔒 Your card details are encrypted and never stored</div>
+      </div>
+
+      <!-- ── UPI FORM ── -->
+      <div id="payFormUpi" style="display:none">
+        <div class="upi-logos">
+          <div class="upi-app on" onclick="selectUpiApp(this,'gpay')">
+            <span class="upi-icon">🟢</span><span>Google Pay</span>
+          </div>
+          <div class="upi-app" onclick="selectUpiApp(this,'phonepe')">
+            <span class="upi-icon">🟣</span><span>PhonePe</span>
+          </div>
+          <div class="upi-app" onclick="selectUpiApp(this,'paytm')">
+            <span class="upi-icon">🔵</span><span>Paytm</span>
+          </div>
+          <div class="upi-app" onclick="selectUpiApp(this,'bhim')">
+            <span class="upi-icon">🟠</span><span>BHIM</span>
+          </div>
+        </div>
+        <div class="fg" style="margin-top:1.2rem">
+          <label>UPI ID</label>
+          <div class="upi-id-wrap">
+            <input type="text" id="upiId" placeholder="yourname@okaxis / 98765@ybl" autocomplete="off">
+            <span class="upi-at">Verify</span>
+          </div>
+          <small style="font-size:.72rem;color:var(--muted);margin-top:.4rem;display:block">e.g. priya@okaxis · priya@ybl · 9876543210@paytm</small>
+        </div>
+        <div class="pay-secure-note">📱 A payment request will be sent to your UPI app</div>
+      </div>
+
+      <!-- ── NET BANKING FORM ── -->
+      <div id="payFormNet" style="display:none">
+        <div class="nb-banks">
+          <div class="nb-bank on" onclick="selectBank(this,'sbi')">
+            <span class="nb-icon">🏦</span><span>SBI</span>
+          </div>
+          <div class="nb-bank" onclick="selectBank(this,'hdfc')">
+            <span class="nb-icon">🏦</span><span>HDFC</span>
+          </div>
+          <div class="nb-bank" onclick="selectBank(this,'icici')">
+            <span class="nb-icon">🏦</span><span>ICICI</span>
+          </div>
+          <div class="nb-bank" onclick="selectBank(this,'axis')">
+            <span class="nb-icon">🏦</span><span>Axis</span>
+          </div>
+          <div class="nb-bank" onclick="selectBank(this,'kotak')">
+            <span class="nb-icon">🏦</span><span>Kotak</span>
+          </div>
+          <div class="nb-bank" onclick="selectBank(this,'pnb')">
+            <span class="nb-icon">🏦</span><span>PNB</span>
+          </div>
+        </div>
+        <div class="fg" style="margin-top:1.2rem">
+          <label>Select Your Bank</label>
+          <select id="nbBank">
+            <option value="">— Choose your bank —</option>
+            <option value="sbi">State Bank of India (SBI)</option>
+            <option value="hdfc">HDFC Bank</option>
+            <option value="icici">ICICI Bank</option>
+            <option value="axis">Axis Bank</option>
+            <option value="kotak">Kotak Mahindra Bank</option>
+            <option value="pnb">Punjab National Bank</option>
+            <option value="bob">Bank of Baroda</option>
+            <option value="union">Union Bank of India</option>
+            <option value="canara">Canara Bank</option>
+            <option value="yes">Yes Bank</option>
+            <option value="indusind">IndusInd Bank</option>
+            <option value="iob">Indian Overseas Bank</option>
+          </select>
+        </div>
+        <div class="pay-secure-note">🏦 You will be redirected to your bank's secure login page</div>
+      </div>
+
+      <button id="payBtn" class="btn-sub" onclick="confirmPayment()" style="margin-top:1.2rem">🔒 Confirm &amp; Pay in ₹ INR</button>
+      <div class="fswitch"><a onclick="backToGuest()">← Back to guest details</a></div>
+    </div>
+
+    <!-- STEP 3 — Confirmation -->
+    <div id="bStep3" style="display:none">
+      <div class="sscreen">
+        <div class="sicon">✓</div>
+        <div class="stitle">Booking Confirmed!</div>
+        <div class="ssub">Your reservation at Northin India is confirmed and stored. Confirmation has been sent to your email.</div>
+        <div class="bref" id="confirmRef">NTH-000000</div>
+        <div class="ssub" style="font-size:.78rem;margin-bottom:.3rem;color:var(--muted)">Transaction ID: <span id="confirmTxn" style="font-weight:500"></span></div>
+        <div class="ssub" style="margin-bottom:1.5rem">Present this reference at check-in. We look forward to welcoming you.</div>
+        <button class="btn-sub" onclick="closeModal('booking');openMyBookings()">View My Bookings</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="overlay" id="profileModal">
+  <div class="modal">
+    <button class="mcl" onclick="closeModal('profile')">×</button>
+    <div class="mtitle">My Profile</div>
+    <div class="msub">Update your personal information</div>
+    <div class="frow">
+      <div class="fg"><label>First Name</label><input type="text" id="pFirst"></div>
+      <div class="fg"><label>Last Name</label><input type="text" id="pLast"></div>
+    </div>
+    <div class="fg"><label>Email (cannot be changed)</label><input type="email" id="pEmail" disabled style="opacity:.5"></div>
+    <div class="fg phone-field">
+      <label>Phone Number</label>
+      <div class="phone-wrap">
+        <span class="phone-dial">🇮🇳 +91</span>
+        <input type="tel" id="pPhone" placeholder="98765 43210" maxlength="10">
+      </div>
+    </div>
+    <button id="profileBtn" class="btn-sub" onclick="saveProfile()">Save Changes</button>
+    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border)">
+      <div class="msub" style="margin-bottom:1rem">Change Password</div>
+      <div class="fg"><label>Current Password</label><input type="password" id="pCurPass" placeholder="Current password"></div>
+      <div class="fg"><label>New Password</label><input type="password" id="pNewPass" placeholder="Min. 8 characters"></div>
+      <button class="btn-sub" style="margin-top:.5rem" onclick="changePassword()">Update Password</button>
+    </div>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+<button class="btt" id="bttBtn" onclick="scrollTop()" title="Back to top" style="position:fixed;bottom:2rem;right:2rem;z-index:9999;width:48px;height:48px;background:#c9a84c;color:#1a1410;border:none;font-size:1.3rem;font-weight:700;border-radius:50%;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(201,168,76,.5)">↑</button>
+<script src="js/app.js"></script>
+</body>
+</html>
